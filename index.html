@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="红楼人间 · 穿越体验大观园人物命途：以原文证据、清刻图版、剧照与有声朗读构成的多模态交互长卷。">
+<title>红楼人间 · 穿越 · 大观园人物命途</title>
+<link rel="icon" href="assets/plates/frontispiece.webp" type="image/webp">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="theme-night">
+
+<!-- 落花 / 墨点粒子层 -->
+<div id="petals" aria-hidden="true"></div>
+<div class="page-frame" aria-hidden="true"><i class="pf-tl"></i><i class="pf-tr"></i><i class="pf-bl"></i><i class="pf-br"></i></div>
+
+<header id="topbar">
+  <div class="brand" role="button" tabindex="0" data-go="open">
+    <span class="brand-seal">紅<br>樓</span>
+    <span class="brand-txt"><b>红楼人间</b><small>穿越 · 大观园人物命途</small></span>
+  </div>
+  <nav id="topnav" aria-label="主导航">
+    <button data-go="choose">入梦择身</button>
+    <button data-go="atlas">关系图谱</button>
+    <button data-go="media">听书观剧</button>
+    <button data-go="about">凡例</button>
+  </nav>
+  <div class="topright">
+    <span class="pill" id="pill-status"><i></i><span>正在展卷…</span></span>
+    <button class="icon-btn" id="ss-toggle" title="开启三维立体声景（S）" aria-label="开启三维立体声景" aria-pressed="false">声景</button>
+    <button class="icon-btn" id="tweaks-btn" title="微调浏览参数" aria-label="打开微调面板">微调</button>
+  </div>
+  <div class="route-progress" id="route-progress" aria-hidden="true"><i></i></div>
+</header>
+
+<main id="main">
+
+  <!-- ① 入梦 -->
+  <section class="scene active" id="scene-open" data-screen-label="01 入梦">
+    <div class="open-wrap">
+      <div class="open-plate">
+        <img src="assets/plates/frontispiece.webp" alt="清·改琦《红楼梦图咏》卷首黛玉小像白描">
+        <span class="open-plate-cap">清 · 改琦《红楼梦图咏》卷首（裁切）</span>
+      </div>
+      <div class="open-copy">
+        <div class="kicker">太虚幻境 · 金陵册页</div>
+        <h1 class="open-title"><span>红楼</span><span>人间</span></h1>
+        <p class="open-sub">一场以原文为凭的穿越</p>
+        <div class="open-rule"></div>
+        <p class="open-lead">择一人而入其一生。自第 5 回册页判词起，沿 120 回目行去：每一幕都有底本原句、同场之人、可考的关系与可听的声。你的抉择只是体验，人物行止，仍以原文为准。</p>
+        <div class="open-facts" id="open-facts"></div>
+        <div class="open-actions">
+          <button class="btn-primary" data-go="choose">启卷择身 <span>→</span></button>
+          <button class="btn-ghost" id="btn-random-dream">随缘入梦</button>
+        </div>
+        <p class="open-foot">离线成果包《红楼人间 · 大观园人物图谱》 · 356 人 / 284 条关系 / 270 对逐回共现</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 择身 -->
+  <section class="scene" id="scene-choose" data-screen-label="02 择身">
+    <div class="scene-head">
+      <div>
+        <div class="kicker">卷一 · 金陵题签</div>
+        <h2>今夜，你入谁的身？</h2>
+        <p class="mut">十三位可穿越主角。题签所列为原资料「主角题签」人选，像与判词皆有所本。</p>
+      </div>
+      <div class="scene-head-tools">
+        <input type="search" id="choose-search" placeholder="搜人名 / 别号" aria-label="搜索角色">
+        <button class="btn-ghost small" id="btn-random-dream2">随缘</button>
+      </div>
+    </div>
+    <div class="role-grid" id="role-grid" aria-live="polite"></div>
+    <div class="choose-note" id="choose-note"></div>
+  </section>
+
+  <!-- ③ 命途长卷 -->
+  <section class="scene" id="scene-journey" data-screen-label="03 命途">
+    <div class="journey-shell">
+      <aside class="journey-side">
+        <div class="side-portrait" id="side-portrait"></div>
+        <div class="side-vertic" id="side-vertic"></div>
+        <div class="side-meta" id="side-meta"></div>
+        <div class="side-progress"><div class="sp-label">命途进度</div><div class="sp-bar"><i id="sp-fill"></i></div><div class="sp-num" id="sp-num">01 / 09</div></div>
+        <div class="side-axis" id="side-axis" aria-label="回次时间轴"></div>
+        <button class="btn-ghost small full" data-go="choose">另择一身</button>
+      </aside>
+
+      <div class="journey-main" id="journey-main">
+        <div class="act-head">
+          <div class="act-no" id="act-no">第 一 幕</div>
+          <div class="act-chapter" id="act-chapter"></div>
+          <div class="act-tools">
+            <button class="chip" id="btn-raw" title="切换底本原貌 / 简体工作文本">底本原貌</button>
+            <button class="chip" id="btn-speak" title="朗读本幕原文">听原文</button>
+            <button class="chip" id="btn-net" title="查看此身关系网">此身关系网</button>
+          </div>
+        </div>
+
+        <div class="act-stage" id="act-stage"></div>
+        <div class="act-foot">
+          <button class="btn-ghost" id="btn-prev">← 前一幕</button>
+          <span class="act-foot-mid" id="act-foot-mid"></span>
+          <button class="btn-primary" id="btn-next">续卷 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 命册 -->
+  <section class="scene" id="scene-fate" data-screen-label="04 命册">
+    <div class="fate-wrap" id="fate-wrap"></div>
+  </section>
+
+  <!-- ⑤ 关系图谱 -->
+  <section class="scene" id="scene-atlas" data-screen-label="05 图谱">
+    <div class="scene-head">
+      <div>
+        <div class="kicker">卷外 · 考镜</div>
+        <h2>关系图谱</h2>
+        <p class="mut">356 人 / 284 条有出处的关系记录。点连线读原文节录，点人名换中心。</p>
+      </div>
+      <div class="scene-head-tools">
+        <select id="atlas-focus" aria-label="选择中心人物"></select>
+        <select id="atlas-kind" aria-label="关系类别">
+          <option value="all">全部关系</option>
+          <option value="亲属关系">亲属关系</option>
+          <option value="主仆关系">主仆关系</option>
+          <option value="社会关系">社会关系</option>
+        </select>
+        <button class="chip" id="atlas-proof">仅原文选校</button>
+      </div>
+    </div>
+    <div class="atlas-box">
+      <div class="atlas-canvas"><svg id="atlas-svg" viewBox="0 0 900 560" role="img" aria-label="人物关系网络"></svg></div>
+      <aside class="atlas-detail" id="atlas-detail"></aside>
+    </div>
+    <div class="atlas-legend" id="atlas-legend"></div>
+  </section>
+
+  <!-- ⑥ 听书观剧 -->
+  <section class="scene" id="scene-media" data-screen-label="06 音画">
+    <div class="scene-head">
+      <div>
+        <div class="kicker">卷外 · 音画</div>
+        <h2>听书观剧</h2>
+        <p class="mut">包内五段可离线收听的录音；下列央视节目原页需联网打开，不作为关系事实的依据。</p>
+      </div>
+    </div>
+    <div class="media-grid" id="media-grid"></div>
+    <div class="media-plates" id="media-plates"></div>
+  </section>
+
+</main>
+
+<footer id="footer">
+  <span>红楼人间 · 穿越体验</span>
+  <span class="foot-dot">·</span>
+  <span>人物、关系、句证、判词、图版与音频取自离线成果包</span>
+  <span class="foot-dot">·</span>
+  <span>体验性抉择均已标注，非原著情节</span>
+</footer>
+
+<div id="modalRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 太虚声景 · 三维音场罗盘 -->
+<aside class="soundscape hidden" id="soundscape" aria-label="三维立体声景罗盘"></aside>
+
+<div class="tweaks hidden" id="tweaks">
+  <div class="tweaks-head"><b>Tweaks</b><button id="tweaks-close" aria-label="关闭">×</button></div>
+  <div class="tweaks-body">
+    <label>卷面 <select id="tk-theme"><option value="night">墨夜</option><option value="day">宣纸</option></select></label>
+    <label>字号 <input type="range" id="tk-font" min="14" max="20" step="1" value="16"><span id="tk-font-v">16</span></label>
+    <label>落花 <input type="checkbox" id="tk-petals" checked></label>
+    <label>动效 <input type="checkbox" id="tk-motion" checked></label>
+    <label>原文 <select id="tk-script"><option value="simp">简体工作文本</option><option value="raw">底本原貌</option></select></label>
+    <label>朗读语速 <input type="range" id="tk-rate" min="0.7" max="1.3" step="0.1" value="0.9"><span id="tk-rate-v">0.9</span></label>
+  </div>
+  <div class="tweaks-foot">微调仅作用于本机浏览，不改数据。</div>
+</div>
+
+<script src="assets/js/graph.js"></script>
+<script src="assets/js/soundscape.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
